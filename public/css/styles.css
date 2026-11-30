@@ -63,7 +63,7 @@ a {
   color: var(--color6);
 }
 
-a:not([class*="btn-"]):hover {
+a:not([class]):hover {
   color: #0740a3;
 }
 
@@ -1685,6 +1685,22 @@ html:not(.aos-habilitado) [data-aos] {
 }
 
 /* Textarea base */
+/* Select con la misma apariencia que los campos de texto */
+.input-style select {
+  width: 100%;
+  height: 40px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color3);
+  background-color: var(--color2);
+  border: 1.5px solid color-mix(in srgb, var(--color3) 20%, transparent 80%);
+  border-radius: 10px;
+  padding: 16px 36px 4px 12px;
+  transition: var(--transicion);
+  outline: none;
+  display: block;
+}
 .input-style textarea {
   width: 100%;
   height: 80px;
@@ -1712,7 +1728,8 @@ html:not(.aos-habilitado) [data-aos] {
 
 /* Focus */
 .input-style input:focus,
-.input-style textarea:focus {
+.input-style textarea:focus,
+.input-style select:focus {
   border-color: var(--color6);
   background: var(--color1);
   box-shadow: 0 0 0 3.2px color-mix(in srgb, var(--color6) 20%, transparent 80%);
@@ -1743,7 +1760,9 @@ html:not(.aos-habilitado) [data-aos] {
 
 /* Label flotante — inputs activos */
 .input-style input:focus ~ label,
-.input-style input:not(:placeholder-shown) ~ label {
+.input-style input:not(:placeholder-shown) ~ label,
+.input-style select:focus ~ label,
+.input-style select:valid ~ label {
   transform: translateY(-50%) translateY(-8px) scale(0.75);
   color: var(--color6);
   font-weight: 500;
@@ -1770,13 +1789,15 @@ html:not(.aos-habilitado) [data-aos] {
 }
 
 .input-style.is-invalid input,
-.input-style.is-invalid textarea {
+.input-style.is-invalid textarea,
+.input-style.is-invalid select {
   border-color: var(--color5);
   background: color-mix(in srgb, var(--color5) 5%, var(--color1) 95%);
 }
 
 .input-style.is-invalid input:focus,
-.input-style.is-invalid textarea:focus {
+.input-style.is-invalid textarea:focus,
+.input-style.is-invalid select:focus {
   box-shadow: 0 0 0 3.2px color-mix(in srgb, var(--color5) 20%, transparent 80%);
 }
 
@@ -1813,7 +1834,7 @@ html:not(.aos-habilitado) [data-aos] {
 
 @media screen and (max-width: 480px) {
 
-  .input-style textarea {
+    .input-style textarea {
     height: 90px;
     min-height: 90px;
   }
@@ -2006,5 +2027,122 @@ html:not(.aos-habilitado) [data-aos] {
 
   .footer-legales {
     gap: 16px;
+  }
+}
+
+/* ============================================================
+   18. LIBRO DE RECLAMACIONES
+   Reutiliza colores, secciones, tarjetas, campos y botones del index.
+   ============================================================ */
+.libro-header {
+  padding: 16px 0;
+  background: var(--color3);
+}
+.libro-header img {
+  display: block;
+  width: 150px;
+  height: auto;
+}
+.libro-volver {
+  color: var(--color1);
+  font-size: 15px;
+}
+.libro-volver:hover {
+  color: var(--color7);
+}
+.libro-pagina {
+  min-height: calc(100vh - 70px);
+  background: var(--color2);
+}
+.libro-introduccion {
+  padding: 48px 0 32px;
+  background: var(--color1);
+}
+.libro-cabecera {
+  text-align: center;
+}
+.libro-cabecera > .bi {
+  color: var(--color6);
+  font-size: 40px;
+}
+.libro-cabecera .titulo-seccion {
+  margin: 0 0 8px;
+  font-size: 36px;
+}
+.libro-cabecera p {
+  margin-bottom: 4px;
+}
+.libro-empresa {
+  color: var(--color3);
+  font-size: 18px;
+  font-weight: 700;
+}
+.libro-aviso {
+  max-width: 900px;
+  margin: 28px auto 0;
+  padding: 20px 24px;
+  border-left: 4px solid var(--color6);
+  border-radius: 8px;
+  background: var(--color2);
+  color: var(--color3);
+  line-height: 1.7;
+}
+.libro-aviso p {
+  margin-bottom: 8px;
+}
+.libro-formulario {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px;
+}
+.libro-grupo {
+  margin: 0 0 32px;
+  padding: 0;
+  border: 0;
+}
+.libro-grupo legend {
+  width: 100%;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 22, 43, 0.12);
+  color: var(--color3);
+  font-size: 21px;
+  font-weight: 700;
+}
+.input-style textarea.libro-texto-largo {
+  height: 140px;
+  min-height: 140px;
+}
+.input-style textarea.libro-texto-medio {
+  height: 110px;
+  min-height: 110px;
+}
+.libro-nota {
+  margin: 0 0 20px;
+  color: rgba(0, 22, 43, 0.76);
+  font-size: 14px;
+  line-height: 1.6;
+}
+@media (max-width: 575.98px) {
+  .libro-header img {
+    width: 120px;
+  }
+  .libro-volver {
+    font-size: 14px;
+  }
+  .libro-introduccion {
+    padding: 32px 0 24px;
+  }
+  .libro-cabecera .titulo-seccion {
+    font-size: 29px;
+  }
+  .libro-aviso {
+    padding: 16px;
+  }
+  .libro-formulario {
+    padding: 20px 16px;
+  }
+  .libro-grupo legend {
+    font-size: 19px;
   }
 }

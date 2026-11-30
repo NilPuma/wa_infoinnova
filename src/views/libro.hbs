@@ -1,0 +1,191 @@
+{{!-- Libro de reclamaciones de Innova Sistemas --}}
+<header class="libro-header">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a href="/" aria-label="Innova Sistemas, inicio">
+      <img src="/img/logo.png" width="150" alt="Innova Sistemas">
+    </a>
+    <a class="libro-volver" href="/">Volver al inicio</a>
+  </div>
+</header>
+
+<main class="libro-pagina">
+  <section class="libro-introduccion" aria-labelledby="titulo-libro">
+    <div class="container">
+      <div class="libro-cabecera">
+        <i class="bi bi-journal-text" aria-hidden="true"></i>
+        <p class="antetitulo antetitulo-oscuro">Atención al consumidor</p>
+        <h1 id="titulo-libro" class="titulo-seccion">Libro de Reclamaciones</h1>
+        <p class="libro-empresa">Innova Sistemas</p>
+        {{#if ruc}}
+          <p>RUC: {{ruc}}</p>
+        {{else}}
+          <p>RUC: pendiente de configurar</p>
+        {{/if}}
+        {{#if direccion}}
+          <p>Dirección: {{direccion}}</p>
+        {{else}}
+          <p>Dirección: pendiente de configurar</p>
+        {{/if}}
+      </div>
+
+      <div class="libro-aviso">
+        <p>Conforme a la Ley N.º 29571 y su reglamento, ponemos a tu disposición este Libro de Reclamaciones para registrar una queja o un reclamo. Innova Sistemas responderá en un plazo máximo de 15 días hábiles improrrogables.</p>
+        <p class="mb-0">Le recordamos que este canal de comunicación es exclusivo para reclamos y quejas. Si presenta un requerimiento de otra naturaleza, no será atendido.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion-contacto" aria-label="Formulario de reclamación">
+    <div class="container">
+      <form class="libro-formulario contacto-card" action="/reclamaciones" method="post">
+        <fieldset class="libro-grupo">
+          <legend>Datos del consumidor</legend>
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="input-style">
+                <select id="tipo_doc" name="tipo_doc" required>
+                  <option value="" selected disabled hidden></option>
+                  <option value="DNI">DNI</option>
+                  <option value="CE">Carné de extranjería</option>
+                  <option value="RUC">RUC</option>
+                </select>
+                <label for="tipo_doc">Tipo de documento</label>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="input-style">
+                <input id="rs_nombre" name="rs_nombre" type="text" autocomplete="name" required placeholder=" ">
+                <label for="rs_nombre">Nombres y apellidos o razón social</label>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="input-style">
+                <input id="num_documento" name="num_documento" type="text" inputmode="numeric" required placeholder=" ">
+                <label for="num_documento">Número de documento</label>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="input-style">
+                <input id="correo" name="correo" type="email" autocomplete="email" required placeholder=" ">
+                <label for="correo">Correo electrónico</label>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="input-style">
+                <input id="celular" name="celular" type="tel" autocomplete="tel" required placeholder=" ">
+                <label for="celular">Teléfono o celular</label>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="input-style">
+                <input id="direccion_consumidor" name="direccion" autocomplete="street-address" required placeholder=" ">
+                <label for="direccion_consumidor">Dirección</label>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="input-style">
+                <input id="departamento" name="departamento" autocomplete="address-level1" required placeholder=" ">
+                <label for="departamento">Departamento</label>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="input-style">
+                <input id="provincia" name="provincia" required placeholder=" ">
+                <label for="provincia">Provincia</label>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="input-style">
+                <input id="distrito" name="distrito" required placeholder=" ">
+                <label for="distrito">Distrito</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="libro-grupo">
+          <legend>Detalle del producto o servicio</legend>
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="input-style">
+                <input id="fecha_atencion" name="fecha_atencion" type="date" required placeholder=" ">
+                <label for="fecha_atencion">Fecha de compra o atención</label>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="input-style">
+                <select id="canal_atencion" name="canal_atencion" required>
+                  <option value="" selected disabled hidden></option>
+                  <option value="Página web">Página web</option>
+                  <option value="Llamada telefónica">Llamada telefónica</option>
+                  <option value="Tienda física">Tienda física</option>
+                  <option value="Otro">Otro</option>
+                </select>
+                <label for="canal_atencion">Canal de atención</label>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="input-style">
+                <select id="lbx_tipo_bien" name="lbx_tipo_bien" required>
+                  <option value="" selected disabled hidden></option>
+                  <option value="Producto">Producto</option>
+                  <option value="Servicio">Servicio</option>
+                </select>
+                <label for="lbx_tipo_bien">Tipo de bien</label>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="input-style">
+                <input id="nombre_bien" name="nombre_bien" required placeholder=" ">
+                <label for="nombre_bien">Nombre del producto o servicio</label>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="input-style">
+                <input id="precio" name="precio" type="number" min="0" step="0.01" inputmode="decimal" required placeholder=" ">
+                <label for="precio">Monto reclamado (S/)</label>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="input-style">
+                <textarea id="desc_producto" name="desc_producto" rows="3" required placeholder=" "></textarea>
+                <label for="desc_producto">Descripción del producto o servicio</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="libro-grupo">
+          <legend>Detalle de la reclamación</legend>
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="input-style">
+                <select id="tipo_incidente" name="tipo_incidente" required>
+                  <option value="" selected disabled hidden></option>
+                  <option value="Reclamo">Reclamo</option>
+                  <option value="Queja">Queja</option>
+                </select>
+                <label for="tipo_incidente">Tipo de solicitud</label>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="input-style">
+                <textarea id="detalles" name="detalles" rows="5" required placeholder=" " class="libro-texto-largo"></textarea>
+                <label for="detalles">Cuéntanos qué sucedió</label>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="input-style">
+                <textarea id="pedido" name="pedido" rows="4" required placeholder=" " class="libro-texto-medio"></textarea>
+                <label for="pedido">¿Qué solución solicitas?</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <p class="libro-nota">La presentación de una queja o reclamo no impide acudir a otras vías de solución de controversias ni es requisito para presentar una denuncia ante Indecopi.</p>
+        <button class="boton-primario foco-visible" type="submit">Enviar reclamo</button>
+      </form>
+    </div>
+  </section>
+</main>
