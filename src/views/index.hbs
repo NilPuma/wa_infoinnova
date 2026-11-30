@@ -2,7 +2,7 @@
 <div>
 
   <!-- ==================== HEADER ==================== -->
-  <section id="seccionHeader">
+  <header id="seccionHeader">
     <div class="header">
       <div class="container-fluid">
         <div class="row contenedor-header">
@@ -41,7 +41,7 @@
                   <a class="nav-link foco-visible" href="#contactanos">CONTACTO</a>
                 </li>
                 <li class="nav-item">
-                  <a class="btn-header foco-visible"
+                  <a class="boton-header foco-visible"
                      href="https://wa.me/51987123456?text=Hola%2C%20quiero%20cotizar%20un%20proyecto"
                      target="_blank"
                      rel="noopener noreferrer">
@@ -54,13 +54,13 @@
 
           <!-- Acceso a login -->
           <div class="col-auto text-end">
-            <a href="/login" class="btn-admin bi bi-person-circle fs-3 foco-visible" aria-label="Iniciar sesión"></a>
+            <a href="/login" class="boton-admin bi bi-person-circle fs-3 foco-visible" aria-label="Iniciar sesión"></a>
           </div>
 
         </div>
       </div>
     </div>
-  </section>
+  </header>
 
   <!-- Overlay del menú móvil -->
   <div id="menuOverlay"></div>
@@ -87,14 +87,12 @@
 
       <!-- ============ SLIDER DE FONDO DEL HERO ============ -->
       <div class="hero-slider" aria-hidden="true">
-        <div class="hero-slider__slide is-active"
-             style="background-image: url('/img/hero/hero-1.jpg');"></div>
-        <div class="hero-slider__slide"
-             style="background-image: url('/img/hero/hero-2.jpg');"></div>
-        <div class="hero-slider__slide"
-             style="background-image: url('/img/hero/hero-3.jpg');"></div>
-        <div class="hero-slider__overlay"></div>
+        <img class="hero-slider-slide estado-activo" src="/img/hero/hero-1.jpg" alt="" fetchpriority="high" decoding="async">
+        <img class="hero-slider-slide" src="/img/hero/hero-2.jpg" alt="" loading="lazy" decoding="async">
+        <img class="hero-slider-slide" src="/img/hero/hero-3.jpg" alt="" loading="lazy" decoding="async">
+        <div class="hero-slider-overlay"></div>
       </div>
+
 
       <div class="container hero-contenedor">
         <div class="row align-items-center g-4 g-lg-5">
@@ -109,11 +107,11 @@
               Ofrecemos soluciones tecnológicas y servicios empresariales diseñados para optimizar la gestión y respaldar el crecimiento de tu empresa.
             </p>
             <div class="hero-botones d-flex flex-wrap gap-3">
-              <a href="#contactanos" class="btn-primario foco-visible">
+              <a href="#contactanos" class="boton-primario foco-visible">
                 <span>Hablemos de tu empresa</span>
                 
               </a>
-              <a class="btn-secundario foco-visible">
+              <a class="boton-secundario foco-visible">
                 <i class="bi bi-grid me-2"></i>
                 <span>Explora nuestros servicios</span>
               </a>
@@ -163,7 +161,7 @@
     <section id="nosotros" class="seccion-nosotros">
       <div class="container">
         <div class="nosotros-intro" data-aos="fade-up">
-          <span class="antetitulo antetitulo--oscuro">Tecnología y servicios empresariales</span>
+          <span class="antetitulo antetitulo-oscuro">Tecnología y servicios empresariales</span>
           <h2 class="titulo-seccion fw-bold mb-3">Quiénes <span class="nosotros-titulo-acento">somos</span></h2>
           <p class="nosotros-intro-texto mb-0">
             Innova Sistemas brinda soluciones tecnológicas y servicios empresariales orientados a las necesidades de cada organización. Nuestro portafolio comprende software, soporte técnico, formalización, contabilidad, asesoría jurídica y consultoría.
@@ -208,8 +206,8 @@
       <div class="container">
         <div class="row align-items-center g-4 g-lg-5">
           <div class="col-lg-5" data-aos="fade-right">
-            <span class="antetitulo antetitulo--acento">Principios que nos guían</span>
-            <h2 class="titulo-seccion titulo-seccion--claro fw-bold mb-4">Nuestros <span class="valores-acento">Valores</span></h2>
+            <span class="antetitulo antetitulo-acento">Principios que nos guían</span>
+            <h2 class="titulo-seccion titulo-seccion-claro fw-bold mb-4">Nuestros <span class="valores-acento">Valores</span></h2>
             <p class="valores-texto">
               Creemos que la tecnología debe resolver necesidades reales y ayudar a las empresas a crecer con confianza.
             </p>
@@ -259,7 +257,7 @@
       <div class="container">
         <div class="row mb-4 mb-lg-5">
           <div class="col-12" data-aos="fade-up">
-            <span class="antetitulo antetitulo--oscuro">Soluciones tecnológicas integrales</span>
+            <span class="antetitulo antetitulo-oscuro">Soluciones tecnológicas integrales</span>
             <h2 class="titulo-seccion fw-bold mb-0">Nuestras soluciones</h2>
           </div>
         </div>
@@ -272,7 +270,7 @@
                 <div class="solucion-card-contenido">
                   <h3 class="solucion-card-titulo">Sistema de Innova Negocios</h3>
                   <p class="solucion-card-texto">Plataforma integral para la gestión comercial, inventarios y facturación de tu negocio.</p>
-                  <a href="#solucion-innova-negocios" class="btn-enlace foco-visible"><span>Conocer más</span></a>
+                  <a href="#solucion-innova-negocios" class="boton-enlace foco-visible"><span>Conocer más</span></a>
                 </div>
               </div>
             </article>
@@ -283,7 +281,7 @@
                 <div class="solucion-card-contenido">
                   <h3 class="solucion-card-titulo">Sistema de estacionamiento inteligente</h3>
                   <p class="solucion-card-texto">Control de acceso, conteo de vehículos y cobro automatizado para playas de estacionamiento.</p>
-                  <a href="#solucion-estacionamiento" class="btn-enlace foco-visible"><span>Conocer más</span></a>
+                  <a href="#solucion-estacionamiento" class="boton-enlace foco-visible"><span>Conocer más</span></a>
                 </div>
               </div>
             </article>
@@ -294,7 +292,7 @@
                 <div class="solucion-card-contenido">
                   <h3 class="solucion-card-titulo">Seguridad electrónica</h3>
                   <p class="solucion-card-texto">Cámaras, control de acceso, videovigilancia y sistemas de seguridad.</p>
-                  <a href="#solucion-seguridad" class="btn-enlace foco-visible"><span>Conocer más</span></a>
+                  <a href="#solucion-seguridad" class="boton-enlace foco-visible"><span>Conocer más</span></a>
                 </div>
               </div>
             </article>
@@ -305,7 +303,7 @@
                 <div class="solucion-card-contenido">
                   <h3 class="solucion-card-titulo">Sistema para taller mecánico</h3>
                   <p class="solucion-card-texto">Gestión de órdenes de servicio, repuestos, clientes y seguimiento de vehículos en tiempo real.</p>
-                  <a href="#solucion-taller" class="btn-enlace foco-visible"><span>Conocer más</span></a>
+                  <a href="#solucion-taller" class="boton-enlace foco-visible"><span>Conocer más</span></a>
                 </div>
               </div>
             </article>
@@ -316,7 +314,7 @@
                 <div class="solucion-card-contenido">
                   <h3 class="solucion-card-titulo">Soporte técnico</h3>
                   <p class="solucion-card-texto">Atención rápida y confiable para que tu negocio nunca se detenga.</p>
-                  <a href="#solucion-soporte" class="btn-enlace foco-visible"><span>Conocer más</span></a>
+                  <a href="#solucion-soporte" class="boton-enlace foco-visible"><span>Conocer más</span></a>
                 </div>
               </div>
             </article>
@@ -327,7 +325,7 @@
                 <div class="solucion-card-contenido">
                   <h3 class="solucion-card-titulo">Constitución de empresas</h3>
                   <p class="solucion-card-texto">Acompañamiento en el proceso de formalización para poner en marcha tu empresa.</p>
-                  <a href="#solucion-constitucion" class="btn-enlace foco-visible"><span>Conocer más</span></a>
+                  <a href="#solucion-constitucion" class="boton-enlace foco-visible"><span>Conocer más</span></a>
                 </div>
               </div>
             </article>
@@ -338,7 +336,7 @@
                 <div class="solucion-card-contenido">
                   <h3 class="solucion-card-titulo">Servicios de contabilidad</h3>
                   <p class="solucion-card-texto">Orientación y organización contable para acompañar la gestión de tu negocio.</p>
-                  <a href="#solucion-contabilidad" class="btn-enlace foco-visible"><span>Conocer más</span></a>
+                  <a href="#solucion-contabilidad" class="boton-enlace foco-visible"><span>Conocer más</span></a>
                 </div>
               </div>
             </article>
@@ -349,7 +347,7 @@
                 <div class="solucion-card-contenido">
                   <h3 class="solucion-card-titulo">Asesoría jurídica</h3>
                   <p class="solucion-card-texto">Asesoramiento legal integral para proteger tus intereses.</p>
-                  <a href="#solucion-asesoria-juridica" class="btn-enlace foco-visible"><span>Conocer más</span></a>
+                  <a href="#solucion-asesoria-juridica" class="boton-enlace foco-visible"><span>Conocer más</span></a>
                 </div>
               </div>
             </article>
@@ -360,7 +358,7 @@
                 <div class="solucion-card-contenido">
                   <h3 class="solucion-card-titulo">Consultoría general</h3>
                   <p class="solucion-card-texto">Orientación para analizar las necesidades de tu negocio y definir próximos pasos.</p>
-                  <a href="#solucion-consultoria-general" class="btn-enlace foco-visible"><span>Conocer más</span></a>
+                  <a href="#solucion-consultoria-general" class="boton-enlace foco-visible"><span>Conocer más</span></a>
                 </div>
               </div>
             </article>
@@ -379,8 +377,8 @@
       <div class="container">
         <div class="row g-4 g-lg-5">
           <div class="col-12" data-aos="fade-up">
-            <span class="antetitulo antetitulo--acento">Empresas que confían en nosotros</span>
-            <h2 class="titulo-seccion titulo-seccion--claro fw-bold mb-3">
+            <span class="antetitulo antetitulo-acento">Empresas que confían en nosotros</span>
+            <h2 class="titulo-seccion titulo-seccion-claro fw-bold mb-3">
               Nuestros clientes
             </h2>
             <p class="clientes-texto mb-4">
@@ -480,7 +478,7 @@
 <section id="videos" class="seccion-canales">
       <div class="container">
         <div class="canales-encabezado" data-aos="fade-up">
-          <span class="antetitulo antetitulo--oscuro">Síguenos y visítanos</span>
+          <span class="antetitulo antetitulo-oscuro">Síguenos y visítanos</span>
           <h2 class="titulo-seccion fw-bold">Nuestros canales</h2>
           <p class="canales-intro mb-0">Novedades, videos y momentos de Innova Sistemas.</p>
         </div>
@@ -492,8 +490,8 @@
                 <h3 class="canal-titulo"><i class="bi bi-music-note-beamed" aria-hidden="true"></i> TikTok</h3>
                 <p class="canal-descripcion">Videos breves, novedades y momentos detrás de cada solución.</p>
               </div>
-              <div class="canal-video-preview canal-video-preview--vertical">
-                <iframe title="Video de TikTok de Innova Negocios" src="https://www.tiktok.com/player/v1/7584487966957899029?music_info=1&description=1" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+              <div class="canal-video-preview canal-video-preview-vertical">
+                <iframe title="Video de TikTok de Innova Negocios" src="https://www.tiktok.com/player/v1/7584487966957899029?music_info=1&description=1" allow="fullscreen; picture-in-picture" loading="lazy"></iframe>
               </div>
             </article>
           </div>
@@ -505,12 +503,12 @@
                 <p class="canal-descripcion">Conoce nuestro entorno, el equipo y el trabajo que realizamos en la región.</p>
               </div>
               <div class="canal-videos-stack">
-                <div class="canal-video-preview canal-video-preview--horizontal">
+                <div class="canal-video-preview canal-video-preview-horizontal">
                   <video src="/video/test1.mp4" controls preload="metadata" playsinline aria-label="Video local 1">
                     Tu navegador no puede reproducir este video.
                   </video>
                 </div>
-                <div class="canal-video-preview canal-video-preview--horizontal">
+                <div class="canal-video-preview canal-video-preview-horizontal">
                   <video src="/video/test2.mp4" controls preload="metadata" playsinline aria-label="Video local 2">
                     Tu navegador no puede reproducir este video.
                   </video>
@@ -526,11 +524,11 @@
                 <p class="canal-descripcion">Tutoriales, demostraciones y proyectos de Innova Sistemas.</p>
               </div>
               <div class="canal-videos-stack">
-                <div class="canal-video-preview canal-video-preview--horizontal">
-                  <iframe title="Video de YouTube: Innova Negocios" src="https://www.youtube.com/embed/YkpiioSQ870?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+                <div class="canal-video-preview canal-video-preview-horizontal">
+                  <iframe title="Video de YouTube: Innova Negocios" src="https://www.youtube.com/embed/YkpiioSQ870?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
                 </div>
-                <div class="canal-video-preview canal-video-preview--horizontal">
-                  <iframe title="Video de YouTube: Innova Negocios" src="https://www.youtube.com/embed/f8wrRRf1leQ?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+                <div class="canal-video-preview canal-video-preview-horizontal">
+                  <iframe title="Video de YouTube: Innova Negocios" src="https://www.youtube.com/embed/f8wrRRf1leQ?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
                 </div>
               </div>
             </article>
@@ -556,7 +554,7 @@
               <div class="contacto-contenido text-center">
 
                 <div class="contacto-header mb-3">
-                  <span class="antetitulo antetitulo--bloque">Contáctanos</span>
+                  <span class="antetitulo antetitulo-bloque">Contáctanos</span>
                   <h2 class="titulo-seccion">Contacto</h2>
                   <p class="contacto-subtitulo mx-auto">
                     <strong>Envía un mensaje y uno de nuestros asesores se contactará contigo.</strong>
@@ -619,7 +617,7 @@
                   </div>
 
                   <!-- Botón de envío -->
-                  <button type="button" class="btn-primario foco-visible" id="btnEnviarSms">
+                  <button type="button" class="boton-primario foco-visible" id="btnEnviarSms">
                     <span>Registra tu mensaje</span>
                     
                   </button>
@@ -682,7 +680,7 @@
         <!-- Contacto -->
         <div class="col-lg-2 col-md-6">
           <h3 class="footer-columna-titulo">Contacto</h3>
-          <ul class="footer-lista footer-lista--contacto">
+          <ul class="footer-lista footer-lista-contacto">
             <li><i class="bi bi-telephone-fill"></i><span>+51 987 123 456</span></li>
             <li><i class="bi bi-envelope-fill"></i><span>info&#64;innovasistemas.pe</span></li>
             <li><i class="bi bi-geo-alt-fill"></i><span>Arequipa, Perú</span></li>
@@ -697,7 +695,6 @@
               src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d478.55726865562536!2d-71.5718026!3d-16.3506077!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91424b302b619869%3A0xaa931af08c8581b6!2sInnova%20Sistemas%20Integrales%20S.A.C.!5e0!3m2!1ses-419!2spe!4v1789745547986!5m2!1ses-419!2spe"
               height="250"
               style="border:0;"
-              allowfullscreen=""
               loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin">
             </iframe>

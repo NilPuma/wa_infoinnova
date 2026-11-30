@@ -3,10 +3,8 @@
 // ============================================================
 
 document.addEventListener('DOMContentLoaded', function() {
-  if (window.AOS) {
-    document.documentElement.classList.add("aos-habilitado");
-    AOS.init({ offset: 80, duration: 700, easing: 'ease-out-cubic', once: false });
-  }
+  document.documentElement.classList.add("aos-habilitado");
+  AOS.init();
   inicializarCarruselSoluciones();
   inicializarMenuMovil();
   inicializarToastCerrar();
@@ -107,7 +105,7 @@ function inicializarMenuMovil() {
 
   overlay.addEventListener('click', cerrarMenu);
 
-  menu.querySelectorAll('a, .btn-header').forEach(function(opcion) {
+  menu.querySelectorAll('a, .boton-header').forEach(function(opcion) {
     opcion.addEventListener('click', cerrarMenu);
   });
 
@@ -175,9 +173,9 @@ function inicializarHeaderScroll() {
 
   function actualizarHeader() {
     if (window.scrollY > 30) {
-      header.classList.add('header--scrolled');
+      header.classList.add('header-scrolled');
     } else {
-      header.classList.remove('header--scrolled');
+      header.classList.remove('header-scrolled');
     }
   }
 
@@ -189,14 +187,14 @@ function inicializarHeaderScroll() {
 // SLIDER DE FONDO DEL HERO
 // ============================================================
 function inicializarHeroSlider() {
-  var slides = document.querySelectorAll('.hero-slider__slide');
+  var slides = document.querySelectorAll('.hero-slider-slide');
   if (slides.length < 2) return;
 
   // Respetar prefers-reduced-motion: dejar solo la primera imagen
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion) {
     slides.forEach(function(s, i) {
-      s.classList.toggle('is-active', i === 0);
+      s.classList.toggle('estado-activo', i === 0);
     });
     return;
   }
@@ -206,8 +204,8 @@ function inicializarHeroSlider() {
   var timerId = null;
 
   function mostrarSlide(nuevoIndice) {
-    slides[indiceActual].classList.remove('is-active');
-    slides[nuevoIndice].classList.add('is-active');
+    slides[indiceActual].classList.remove('estado-activo');
+    slides[nuevoIndice].classList.add('estado-activo');
     indiceActual = nuevoIndice;
   }
 
