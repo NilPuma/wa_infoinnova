@@ -286,6 +286,7 @@ address {
 /* ============================================================
    5. HEADER
    ============================================================ */
+/* Barra fija y apariencia al desplazarse. */
 .header {
   position: fixed;
   top: 0;
@@ -314,6 +315,7 @@ address {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
+/* Distribución del logotipo y los enlaces. */
 .contenedor-header {
   height: var(--header-h);
   align-items: center;
@@ -353,6 +355,7 @@ address {
 /* ============================================================
    6. TOASTS / ALERTAS PERSONALIZADAS
    ============================================================ */
+/* Posición del aviso en pantalla. */
 .toast-container-custom {
   position: fixed;
   top: 5px;
@@ -365,6 +368,7 @@ address {
   pointer-events: none;
 }
 
+/* Apariencia general y estado oculto del aviso. */
 .toast-personalizado {
   --toast-acento: var(--color1);
   display: flex;
@@ -384,6 +388,7 @@ address {
   color: var(--color1);
 }
 
+/* Estado visible del aviso. */
 .toast-personalizado.is-visible {
   opacity: 1;
   visibility: visible;
@@ -445,20 +450,10 @@ address {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .toast-personalizado {
-    transition: opacity 0.2s ease;
-    transform: none;
-  }
-}
-
 /* ============================================================
-   7. ANIMACIONES DE DESPLAZAMIENTO (AOS)
+   7. MENÚ MÓVIL
    ============================================================ */
-/* AOS gestiona las animaciones de entrada al desplazarse por la página. */
-/* ============================================================
-   8. MENÚ MÓVIL
-   ============================================================ */
+/* La página y la capa de fondo responden al estado del menú. */
 #mainContent {
   transition: filter 0.3s ease;
 }
@@ -547,6 +542,7 @@ address {
   }
 }
 
+/* Entrada del menú móvil. */
 @keyframes menuDesplegar {
   from {
     opacity: 0;
@@ -559,28 +555,7 @@ address {
 }
 
 /* ============================================================
-   9. ACCESIBILIDAD
-   ============================================================ */
-html:not(.aos-habilitado) [data-aos] {
-  opacity: 1 !important;
-  transform: none !important;
-  transition: none !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  [data-aos] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-}
-
-/* ============================================================
-   10. HERO PRINCIPAL
+   8. HERO PRINCIPAL
    ============================================================ */
 /* Estructura y fondo del hero */
 .seccion-hero {
@@ -776,16 +751,9 @@ html:not(.aos-habilitado) [data-aos] {
     font-size: 15px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero-slider-slide {
-    transition: none;
-  }
-  .hero-titulo, .hero-descripcion, .hero-botones {
-    animation: none;
-  }
-}
+
 /* ============================================================
-   11. SECCIÓN NOSOTROS
+   9. SECCIÓN NOSOTROS
    ============================================================ */
 .seccion-nosotros {
   background-color: var(--color1);
@@ -897,7 +865,7 @@ html:not(.aos-habilitado) [data-aos] {
   }
 }
 /* ============================================================
-   12. SECCIÓN VALORES
+   10. SECCIÓN VALORES
    ============================================================ */
 .seccion-valores {
   background-image: linear-gradient(rgba(19, 31, 51, 0.95), rgba(40, 68, 115, 0.72)),
@@ -1001,13 +969,9 @@ html:not(.aos-habilitado) [data-aos] {
     padding: 22px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .valores-tarjeta {
-    transition: none;
-  }
-}
+
 /* ============================================================
-   13. SECCIÓN SOLUCIONES
+   11. SECCIÓN SOLUCIONES
    ============================================================ */
 .seccion-soluciones {
   background-color: var(--color1);
@@ -1090,11 +1054,7 @@ html:not(.aos-habilitado) [data-aos] {
     flex-basis: min(250px, calc(100vw - 48px));
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .soluciones-lista {
-    scroll-behavior: auto;
-  }
-}
+
 .solucion-card {
   display: flex;
   flex-direction: column;
@@ -1192,7 +1152,7 @@ html:not(.aos-habilitado) [data-aos] {
 }
 
 /* ============================================================
-   14. SECCIÓN CLIENTES (CARRUSEL INFINITO)
+   12. SECCIÓN CLIENTES
    ============================================================ */
 .seccion-clientes {
   background-image: linear-gradient(rgba(19, 31, 51, 0.95), rgba(40, 68, 115, 0.72)),
@@ -1295,8 +1255,6 @@ html:not(.aos-habilitado) [data-aos] {
   }
 }
 
-
-
 /* Indicadores de clientes */
 .clientes-estadisticas {
   margin-top: 48px;
@@ -1365,7 +1323,7 @@ html:not(.aos-habilitado) [data-aos] {
   }
 }
 /* ============================================================
-   15. HORARIO Y CANALES
+   13. HORARIO Y CANALES
    ============================================================ */
 /* Banner con el horario de atención */
 .horario-banner-seccion {
@@ -1479,6 +1437,7 @@ html:not(.aos-habilitado) [data-aos] {
     min-width: 0;
   }
 }
+/* Fondo y separación de la sección de canales. */
 .seccion-canales {
   background: var(--color1);
   padding-top: var(--espacio-seccion);
@@ -1596,6 +1555,7 @@ html:not(.aos-habilitado) [data-aos] {
   }
 }
 @media screen and (max-width: 767.98px) {
+  /* Reduce el espacio vertical en pantallas pequeñas. */
   .seccion-canales {
     padding-top: var(--espacio-seccion-xs);
     padding-bottom: var(--espacio-seccion-xs);
@@ -1605,7 +1565,7 @@ html:not(.aos-habilitado) [data-aos] {
   }
 }
 /* ============================================================
-   16. SECCIÓN CONTACTO
+   14. SECCIÓN CONTACTO
    ============================================================ */
 .seccion-contacto {
   background: var(--color2);
@@ -1667,10 +1627,12 @@ html:not(.aos-habilitado) [data-aos] {
   width: 100%;
 }
 
-/* Input base */
-.input-style input {
+/* Estilo compartido por los campos de texto, listas y áreas de texto */
+.input-style input,
+.input-style select,
+.input-style textarea {
+  display: block;
   width: 100%;
-  height: 40px;
   font-family: inherit;
   font-size: 15px;
   font-weight: 500;
@@ -1678,44 +1640,27 @@ html:not(.aos-habilitado) [data-aos] {
   background: var(--color2);
   border: 1.5px solid color-mix(in srgb, var(--color3) 20%, transparent 80%);
   border-radius: 10px;
-  padding: 16px 12px 4px 12px;
   transition: var(--transicion);
   outline: none;
-  display: block;
 }
 
-/* Textarea base */
-/* Select con la misma apariencia que los campos de texto */
-.input-style select {
-  width: 100%;
+/* Input de una línea */
+.input-style input {
   height: 40px;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--color3);
-  background-color: var(--color2);
-  border: 1.5px solid color-mix(in srgb, var(--color3) 20%, transparent 80%);
-  border-radius: 10px;
-  padding: 16px 36px 4px 12px;
-  transition: var(--transicion);
-  outline: none;
-  display: block;
+  padding: 16px 12px 4px;
 }
+
+/* Lista desplegable: espacio a la derecha para la flecha nativa */
+.input-style select {
+  height: 40px;
+  padding: 16px 36px 4px 12px;
+}
+
+/* Área de texto */
 .input-style textarea {
-  width: 100%;
   height: 80px;
   min-height: 80px;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--color3);
-  background: var(--color2);
-  border: 1.5px solid color-mix(in srgb, var(--color3) 20%, transparent 80%);
-  border-radius: 10px;
-  padding: 20px 12px 4px 12px;
-  transition: var(--transicion);
-  outline: none;
-  display: block;
+  padding: 20px 12px 4px;
   resize: vertical;
   line-height: 1.5;
 }
@@ -1841,7 +1786,7 @@ html:not(.aos-habilitado) [data-aos] {
 }
 
 /* ============================================================
-   17. FOOTER
+   15. FOOTER
    ============================================================ */
 .footer {
   background: var(--color3);
@@ -2031,9 +1976,10 @@ html:not(.aos-habilitado) [data-aos] {
 }
 
 /* ============================================================
-   18. LIBRO DE RECLAMACIONES
+   16. LIBRO DE RECLAMACIONES
    Reutiliza colores, secciones, tarjetas, campos y botones del index.
    ============================================================ */
+/* Cabecera y navegación de regreso. */
 .libro-header {
   padding: 16px 0;
   background: var(--color3);
@@ -2054,6 +2000,7 @@ html:not(.aos-habilitado) [data-aos] {
   min-height: calc(100vh - 70px);
   background: var(--color2);
 }
+/* Datos de la empresa y aviso legal. */
 .libro-introduccion {
   padding: 48px 0 32px;
   background: var(--color1);
@@ -2090,6 +2037,7 @@ html:not(.aos-habilitado) [data-aos] {
 .libro-aviso p {
   margin-bottom: 8px;
 }
+/* Formulario y grupos de preguntas. */
 .libro-formulario {
   max-width: 960px;
   margin: 0 auto;
@@ -2109,6 +2057,7 @@ html:not(.aos-habilitado) [data-aos] {
   font-size: 21px;
   font-weight: 700;
 }
+/* Alturas especiales para los campos largos del libro. */
 .input-style textarea.libro-texto-largo {
   height: 140px;
   min-height: 140px;
@@ -2130,6 +2079,7 @@ html:not(.aos-habilitado) [data-aos] {
   .libro-volver {
     font-size: 14px;
   }
+  /* Reduce el espacio de introducción en pantallas pequeñas. */
   .libro-introduccion {
     padding: 32px 0 24px;
   }
@@ -2139,6 +2089,7 @@ html:not(.aos-habilitado) [data-aos] {
   .libro-aviso {
     padding: 16px;
   }
+  /* Ajusta el padding del formulario en pantallas pequeñas. */
   .libro-formulario {
     padding: 20px 16px;
   }

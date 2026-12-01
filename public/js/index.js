@@ -2,16 +2,17 @@
 // INDEX.JS - LANDING PAGE
 // ============================================================
 
-document.addEventListener('DOMContentLoaded', function() {
-  document.documentElement.classList.add("aos-habilitado");
+document.addEventListener('DOMContentLoaded', main);
+
+function main() {
   AOS.init();
   inicializarCarruselSoluciones();
   inicializarMenuMovil();
   inicializarToastCerrar();
   inicializarHeaderScroll();
-  inicializarContadores();
   inicializarHeroSlider();
-});
+  inicializarContadores();
+}
 
 // ============================================================
 // CARRUSEL DE SERVICIOS: FLECHAS Y ARRASTRE CON MOUSE
@@ -190,15 +191,6 @@ function inicializarHeroSlider() {
   var slides = document.querySelectorAll('.hero-slider-slide');
   if (slides.length < 2) return;
 
-  // Respetar prefers-reduced-motion: dejar solo la primera imagen
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) {
-    slides.forEach(function(s, i) {
-      s.classList.toggle('estado-activo', i === 0);
-    });
-    return;
-  }
-
   var indiceActual = 0;
   var intervalo = 6000; // 6 segundos por imagen
   var timerId = null;
@@ -241,17 +233,6 @@ function inicializarHeroSlider() {
 function inicializarContadores() {
   var contadores = document.querySelectorAll('[data-contador]');
   if (!contadores.length) return;
-
-  // Respetar prefers-reduced-motion: mostrar valor final sin animar
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) {
-    contadores.forEach(function(el) {
-      var meta = parseInt(el.dataset.contador, 10) || 0;
-      var sufijo = el.dataset.sufijo || '';
-      el.textContent = meta + sufijo;
-    });
-    return;
-  }
 
   // Fallback si no hay IntersectionObserver
   if (!('IntersectionObserver' in window)) {
