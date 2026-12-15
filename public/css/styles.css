@@ -2014,3 +2014,99 @@ html:not(.aos-habilitado) [data-aos] {
     gap: 16px;
   }
 }
+
+/* ================herramientas================ */
+/*titulo de herramientas*/
+.subtitle {
+  font-family: "Roboto";
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: #f59e0b;
+}
+.title {
+  font-family: "Roboto";
+  font-weight: bold;
+  font-size: 2.6rem;
+  color: var(--color1);
+  text-shadow: 0 2px 12px rgba(0, 22, 43, 0.55);
+}
+.text-azul {
+  color: #3b82f6;
+}
+.text-hero {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/*Tarjetas de las herramientas*/
+.herramienta {
+  height: 100%;
+  min-height: 150px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.366);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 24px rgba(145, 157, 168, 0.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: var(--transicion-larga);
+}
+
+.herramienta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(0, 22, 43, 0.14);
+}
+
+.herramienta .card-body {
+  display: flex;
+  align-items: center;
+}
+
+.herramienta .card-body > .row {
+  width: 100%;
+}
+
+.herramienta .title-card {
+  color: var(--color3);
+}
+
+.herramienta .text-card {
+  color: color-mix(in srgb, var(--color3) 70%, var(--color1) 30%);
+}
+/*Fondo del apartado de herramientas*/
+.body-index {
+  min-height: 100vh;
+  background-image:
+    linear-gradient(to right, rgba(19, 31, 51, 0.94), rgba(40, 68, 115, 0.72) 45%, rgba(40, 68, 115, 0.45) 100%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0px, rgba(255, 255, 255, 0.035) 1px, transparent 1px, transparent 42px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0px, rgba(255, 255, 255, 0.035) 1px, transparent 1px, transparent 42px),
+    url('/img/Contabilidad2.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.footer-index .text-card {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/*Esquinas del Modal*/
+
+.modal-content {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/*Margen de separacion del modal*/
+@media (max-width: 575.98px) {
+  .modal-dialog {
+    margin: 1.5rem 1.25rem; 
+  }
+
+  .modal-dialog-scrollable .modal-content {
+    max-height: calc(100vh - 3rem);
+  }
+}

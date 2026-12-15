@@ -72,6 +72,15 @@ router.get('/admin',verificarVista, (req, res) => {
 router.get('/cliente', (req, res) => {
     res.render('cliente');
 });
+router.get('/herramientas',(req, res)=>{
+    res.render('herramientas');
+})
+const herramientasValidas = ['comprobantes', 'consultaRUC', 'calculadoraIGV', 'tipo_cambio', 'detracciones'];
+
+router.get('/herramientas/:nombre', (req, res, next) => {
+    if (!herramientasValidas.includes(req.params.nombre)) return next();
+    res.render('herramientas/' + req.params.nombre);
+});
 
 // end point backend
 router.post('/api/login', controladorAuth.login);
