@@ -2236,6 +2236,8 @@ html:not(.aos-habilitado) [data-aos] {
 }
 /* Robot y cuenta regresiva */
 .sunat-robot {
+  width: 65%;
+  max-width: 240px;
   display: flex;
   flex-direction: column;
   align-items: center;
