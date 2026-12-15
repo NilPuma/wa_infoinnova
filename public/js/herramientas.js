@@ -590,19 +590,19 @@ function getConsultaRuc() {
     alertWarning("Ingrese un RUC");
     document.querySelector("#txt_buscar").focus();
    
-  } else if (txt_buscar.length < 11)
+  } else if (txt_buscar.length !== 8 && txt_buscar.length !== 11)
   {
-    alertWarning("El RUC debe de tener 11 digitos");
+    alertWarning("Ingrese un DNI(8 dígitos) o RUC(11 dígitos)");
     document.querySelector("#txt_buscar").focus();
     
   } else 
   {
-      var obj_ruc = {
+      let tipo = txt_buscar.length === 8 ? "dni" : "ruc"; 
+      /*var obj_ruc = {
         documento: txt_buscar,
-      };
-      fetch("https://utils.innovasistemas.pe/bridge_consulta_ruc_dni.php", {
-        method: "POST", //METODO DE CONSULTA TIPO POST
-        body: JSON.stringify(obj_ruc), //ESPECIFICACION DE DATA
+      };*/
+      fetch("https://api.apis.net.pe/v1/" + tipo + "?numero=" + txt_buscar, {
+        method: "GET", //METODO DE CONSULTA TIPO POST
         //ESPECIFICACION DE TIPO DE CONTENIDO - JSON
         headers: { 
           "Content-Type": "application/json",
@@ -617,13 +617,9 @@ function getConsultaRuc() {
         }
         else{
           let formulario = document.querySelector("#card_consulta_ruc");
-          formulario.innerHTML = templateConsultaRuc(data);
+          formulario.innerHTML = tipo === "dni" ? templateConsultaDni(data) : templateConsultaRuc(data);
         }
       })
-
-
-
-
         /* .then(response => response.json())
         .then(data =>{
           console.log(data);
@@ -709,4 +705,15 @@ function templateConsultaRuc(objeto) {
     </div>
     `;
   return template;
+}
+function templateConsultaDni(objeto) {
+  return `
+    <div class="form-control card shadow-lg border border-3 bg-light">
+      <h6 class="text-center mt-2">${objeto.nombre}</h6>
+      <hr>
+      <div class="d-flex flex-column">
+        <label><small><strong>DNI</strong></small></label>
+        <span class="mb-2 rounded p-1">${objeto.numeroDocumento}</span>
+      </div>
+    </div>`;
 }

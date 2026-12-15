@@ -2110,3 +2110,287 @@ html:not(.aos-habilitado) [data-aos] {
     max-height: calc(100vh - 3rem);
   }
 }
+
+/* Aviso SUNAT dentro de la pantalla principal */
+.hero-aviso {
+  position: relative;
+  z-index: 1;
+  background: var(--color7);
+  color: var(--color3);
+  padding: 12px 0;
+}
+.hero-aviso-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.hero-aviso-icono {
+  font-size: 22px;
+}
+.hero-aviso-enlace {
+  color: var(--color3);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.hero-aviso-enlace:hover {
+  color: var(--color1);
+}
+
+
+/*Sección informativa sunat 2027*/
+
+.seccion-sunat {
+  background: linear-gradient(115deg, color-mix(in srgb, var(--color3) 78%, var(--color6) 22%), color-mix(in srgb, var(--color3) 58%, var(--color6) 42%));
+  color: var(--color1);
+  padding-bottom: var(--espacio-seccion);
+  padding-top: var(--espacio-seccion);
+}
+.sunat-contenedor {
+  max-width: 1000px;
+  margin: 0 auto;
+  color: var(--color1);
+}
+.sunat-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.sunat-logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--color1);
+}
+.sunat-logo img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+.sunat-titulo {
+  margin: 0;
+  color: var(--color1);
+  font-size: 25.6px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.sunat-intro {
+  margin-bottom: 24px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.sunat-fecha-resaltado {
+  color: var(--color7);
+}
+.sunat-tarjeta {
+  height: 100%;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.sunat-tarjeta-titulo {
+  margin-bottom: 14px;
+  color: var(--color7);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.sunat-tarjeta-texto {
+  color: var(--color1);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+.sunat-botones {
+  margin-top: 24px;
+}
+.sunat-btn-asesor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--color1);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  transition: var(--transicion);
+}
+.sunat-btn-asesor:hover {
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--color1);
+  transform: translateY(-1px);
+}
+/* Robot y cuenta regresiva */
+.sunat-robot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.sunat-robot-img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  animation: sunatFlotar 4s ease-in-out infinite;
+}
+@keyframes sunatFlotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.sunat-calendario {
+  width: 190px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
+  text-align: center;
+}
+
+.sunat-calendario-header {
+  background: #4f75ab;
+  color: #fff;
+  padding: 9px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.sunat-calendario-cuerpo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 8px 8px;
+}
+
+.sunat-cuenta-numero {
+  color: #173b65;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.sunat-cuenta-texto {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+.sunat-calendario-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 7px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Globo de diálogo y preguntas */
+.sunat-globo {
+  position: relative;
+  min-height: 130px;
+  margin-bottom: 20px;
+  padding: 18px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.08));
+}
+.sunat-globo::before {
+  position: absolute;
+  top: 28px;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.12);
+  transform: rotate(45deg);
+  content: '';
+}
+.sunat-globo-texto {
+  color: var(--color1);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.sunat-preguntas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+
+}
+.sunat-pregunta {
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color7);
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;;
+  cursor: pointer;
+  transition: var(--transicion);
+}
+.sunat-pregunta:hover,
+.sunat-pregunta.is-activa {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--color4) 68%, white 32%);
+  background: rgba(255, 255, 255, 0.16);
+}
+.sunat-pregunta.is-activa {
+  color: var(--color1);
+}
+@media screen and (max-width: 991.98px) {
+  .sunat-robot-img {
+    max-width: 160px;
+  }
+  .sunat-globo::before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sunat-robot-img {
+    animation: none;
+  }
+}
+@media screen and (max-width: 767.98px) {
+  .seccion-sunat {
+    padding-top: var(--espacio-seccion-sm);
+    padding-bottom: var(--espacio-seccion-sm);
+  }
+  .sunat-titulo {
+    font-size: 20px;
+  }
+  .sunat-btn-asesor {
+    width: 100%;
+  }
+  .sunat-pregunta {
+    width: 100%;
+  }
+
+  .sunat-preguntas {
+    grid-template-columns: 1fr;
+  }
+}

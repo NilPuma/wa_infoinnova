@@ -13,6 +13,8 @@ document.addEventListener('DOMContentLoaded', function() {
   inicializarHeaderScroll();
   inicializarContadores();
   inicializarHeroSlider();
+  inicializarSunat();
+  
 });
 
 // ============================================================
@@ -297,4 +299,52 @@ function inicializarContadores() {
   contadores.forEach(function(el) {
     observerContadores.observe(el);
   });
+}
+
+// ============================================================
+// SUNAT-CUENTA REGRESIVA Y TEXTO CORRIDO
+// ============================================================
+function inicializarSunat() {
+  var respuesta = document.getElementById('sunatRespuesta');
+  var preguntas = document.querySelectorAll('.sunat-pregunta');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var escrituraId = null;
+
+  function escribir(texto) {
+    if (escrituraId) clearInterval(escrituraId);
+    if (reduceMotion) {
+      respuesta.textContent = texto;
+      return;
+    }
+    respuesta.textContent = '';
+    var i = 0;
+    escrituraId = setInterval(function() {
+      i++;
+      respuesta.textContent = texto.slice(0, i);
+      if (i >= texto.length) clearInterval(escrituraId);
+    }, 18);
+  }
+
+  if (respuesta) {
+    preguntas.forEach(function(boton) {
+      boton.addEventListener('click', function() {
+        preguntas.forEach(function(b) { b.classList.remove('is-activa'); });
+        boton.classList.add('is-activa');
+        escribir(boton.dataset.respuesta);
+      });
+    });
+  }
+
+  // Cuenta regresiva hasta el 1 de enero de 2027
+  var numero = document.getElementById('sunatDias');
+  var etiqueta = document.getElementById('sunatDiasTexto');
+  if (numero && etiqueta) {
+    var dias = Math.ceil((new Date(2027, 0, 1) - new Date()) / 86400000);
+    if (dias > 0) {
+      numero.textContent = dias;
+    } else {
+      numero.textContent = '¡Ya!';
+      etiqueta.textContent = 'La nueva exigencia ya está vigente';
+    }
+  }
 }
