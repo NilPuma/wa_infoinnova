@@ -592,6 +592,7 @@ html:not(.aos-habilitado) [data-aos] {
   min-height: 640px;
   padding-top: var(--header-h);
   overflow: hidden;
+  overflow: clip;
   isolation: isolate;
   background-color: var(--color3);
 }
@@ -2113,7 +2114,8 @@ html:not(.aos-habilitado) [data-aos] {
 
 /* Aviso SUNAT dentro de la pantalla principal */
 .hero-aviso {
-  position: relative;
+  position: sticky;
+  bottom: 0;
   z-index: 1;
   background: var(--color7);
   color: var(--color3);
@@ -2395,4 +2397,67 @@ html:not(.aos-habilitado) [data-aos] {
   .sunat-preguntas {
     grid-template-columns: 1fr;
   }
+}
+
+/* ================ Códigos de productos SUNAT ================ */
+.producto-tarjeta {
+  border-radius: 18px;
+}
+.producto-detalle {
+  min-width: 0;
+}
+.producto-nombre {
+  display: flex;
+  align-items: left;
+  justify-content: left;
+  gap: 8px;
+  color:#3b507a;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.producto-nombre::-webkit-details-marker {
+  display: none;
+}
+
+.producto-nombre::before {
+  content: '▸';
+  font-size: 26px;
+  line-height: 1;
+}
+.producto-detalle[open] .producto-nombre::before {
+  content: '▾';
+}
+.producto-codigo {
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color6) 10%, var(--color1));
+  color: var(--color6);
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: 700;
+}
+.producto-copiar {
+  border: 1px solid var(--color6);
+  color: var(--color6);
+}
+.producto-copiar:hover {
+  background: var(--color6);
+  color: var(--color1);
+}
+.producto-copiar.copiado,
+.producto-copiar.copiado:hover {
+  border-color: #198754;
+  background: #a6d0bd;
+  color: var(--color1);
+}
+.producto-codigo,
+.producto-copiar {
+  width: 100px;
+  flex-shrink: 0; 
+  text-align: center;
+}
+.producto-detalle small {
+  padding-left: 24px;  
+  padding-right: 40px; 
 }

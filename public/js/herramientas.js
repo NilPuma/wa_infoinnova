@@ -601,7 +601,7 @@ function getConsultaRuc() {
       /*var obj_ruc = {
         documento: txt_buscar,
       };*/
-      fetch("https://api.apis.net.pe/v1/" + tipo + "?numero=" + txt_buscar, {
+      fetch("/api/consulta-documento?numero=" + txt_buscar, {
         method: "GET", //METODO DE CONSULTA TIPO POST
         //ESPECIFICACION DE TIPO DE CONTENIDO - JSON
         headers: { 
@@ -620,6 +620,8 @@ function getConsultaRuc() {
           formulario.innerHTML = tipo === "dni" ? templateConsultaDni(data) : templateConsultaRuc(data);
         }
       })
+
+      .catch(() => alertWarning("No se pudo realizar la consulta, intente nuevamente"))
         /* .then(response => response.json())
         .then(data =>{
           console.log(data);
@@ -717,3 +719,82 @@ function templateConsultaDni(objeto) {
       </div>
     </div>`;
 }
+
+/*******************************/
+/* CÓDIGOS DE PRODUCTOS SUNAT  */
+/*******************************/
+const URL_BUSQUEDA = '/api/productos-sunat';
+const txtProducto = document.getElementById('txt_producto');
+const estadoProducto = document.getElementById('estado_producto');
+const listaProductos = document.getElementById('lista_productos');
+let esperaProducto;
+
+const crear = (etiqueta, clase, texto = '') => {
+    const el = document.createElement(etiqueta);
+    el.className = clase;
+    el.textContent = texto;
+    return el;
+};
+
+const botonMas = crear('button', 'btn btn-sm border border-primary text-primary bg-transparent rounded-pill w-100 mt-2', 'Ver más resultados');
+botonMas.type = 'button';
+botonMas.hidden = true;
+listaProductos.after(botonMas);
+
+const crearTarjeta = (p) => {
+    const tarjeta = crear('div', 'producto-tarjeta d-flex align-items-center gap-3 border shadow-sm bg-white p-3 mb-2');
+
+    const datos = crear('details', 'producto-detalle flex-grow-1');
+    datos.append(
+        crear('summary', 'producto-nombre', p.producto),
+        crear('small', 'producto-descripcion d-block text-secondary mt-2', `${p.clase}. ${p.familia}. ${p.segmento}.`)
+    );
+
+    const boton = crear('button', 'producto-copiar btn btn-sm rounded-pill px-3', 'Copiar');
+    boton.type = 'button';
+    boton.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(String(p.codigo));
+        boton.textContent = '✓ Copiado';
+        boton.classList.add('copiado');
+        setTimeout(() => {
+            boton.textContent = 'Copiar';
+            boton.classList.remove('copiado');
+        }, 1500);
+    });
+
+    const codigo = crear('span', 'producto-codigo flex-shrink-0', p.codigo);
+
+    tarjeta.append(codigo, datos, boton);
+    return tarjeta;
+};
+
+const buscar = async (desde = 0) => {
+    const q = txtProducto.value.trim();
+    botonMas.hidden = true;
+    if (desde === 0) listaProductos.replaceChildren();
+    if (q.length < 2) return estadoProducto.textContent = 'Ejemplo: caramelo, arroz, impresora láser';
+
+    estadoProducto.textContent = 'Buscando...';
+    try {
+        const respuesta = await fetch(`${URL_BUSQUEDA}?q=${encodeURIComponent(q)}&desde=${desde}`);
+        if (!respuesta.ok) throw new Error();
+        const productos = await respuesta.json();
+        if (q !== txtProducto.value.trim()) return;
+
+        listaProductos.append(...productos.slice(0, 20).map(crearTarjeta));
+        botonMas.hidden = productos.length <= 20;
+
+        const total = listaProductos.children.length;
+        estadoProducto.textContent = total ? `Mostrando ${total} resultado(s)` : 'No se encontraron productos';
+    } catch {
+        estadoProducto.textContent = 'No se pudo realizar la búsqueda';
+        botonMas.hidden = desde === 0;
+    }
+};
+
+botonMas.addEventListener('click', () => buscar(listaProductos.children.length));
+
+txtProducto.addEventListener('input', () => {
+    clearTimeout(esperaProducto);
+    esperaProducto = setTimeout(buscar, 350);
+});

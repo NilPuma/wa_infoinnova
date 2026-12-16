@@ -10,6 +10,7 @@ const fs = require('fs');
 const controladorAuth = require('../controllers/controllerAuth');
 const controladorPersona = require('../controllers/controllerPersona');
 const controladorCertificados =  require('../controllers/controllerCertificado');
+const controladorProducto = require('../controllers/controllerProducto');
 
 //Middlewares
 const {verificarToken,verificarVista} = require('../middleware/authMiddleware');
@@ -82,6 +83,49 @@ router.get('/herramientas/:nombre', (req, res, next) => {
     res.render('herramientas/' + req.params.nombre);
 });
 
+// Consulta de RUC/DNI a Decolecta (se hace desde el servidor)
+router.get('/api/consulta-documento', async (req, res) => {
+    const numero = req.query.numero || "";
+    let url;
+
+    if (numero.length === 11) {
+        url = `https://api.decolecta.com/v1/sunat/ruc?numero=${numero}`;
+    } else if (numero.length === 8) {
+        url = `https://api.decolecta.com/v1/reniec/dni?numero=${numero}`;
+    } else {
+        return res.status(400).json({ error: "Documento inválido" });
+    }
+
+    try {
+        const r = await fetch(url, {
+            headers: {
+                Authorization: `Bearer ${process.env.DECOLECTA_TOKEN}`,
+                "Content-Type": "application/json",
+            },
+        });
+        const d = await r.json();
+        if (!r.ok) return res.status(r.status).json(d);
+
+        if (numero.length === 8) {
+            return res.json({ nombre: d.full_name, numeroDocumento: d.document_number });
+        }
+        return res.json({
+            nombre: d.razon_social,
+            numeroDocumento: d.numero_documento,
+            estado: d.estado,
+            condicion: d.condicion,
+            zonaCodigo: d.zona_codigo,
+            ubigeo: d.ubigeo,
+            direccion: d.direccion,
+            distrito: d.distrito,
+            provincia: d.provincia,
+            departamento: d.departamento,
+        });
+    } catch (e) {
+        res.status(500).json({ error: "Error al consultar el servicio" });
+    }
+});
+
 // end point backend
 router.post('/api/login', controladorAuth.login);
 router.post('/api/logout', controladorAuth.logout);
@@ -95,5 +139,7 @@ router.get('/api/consultarCertificado/:codigo', controladorCertificados.cosultar
 router.get('/api/certificadosPersona/:idPersona',controladorCertificados.listarCertificadosPorPersona);
 router.post('/api/registrarCertificado', upload.single('archivo'), controladorCertificados.registrarCertificado);
 router.delete('/api/Eliminarcertificado/:id',controladorCertificados.eliminarCertificado);
+router.get('/api/productos-sunat', controladorProducto.buscarProductos);
+
 
 module.exports = router;

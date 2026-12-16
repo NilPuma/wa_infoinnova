@@ -123,7 +123,7 @@
                     <div
                       class="col-md col-sm-12  text-center text-sm-start"
                     >
-                      <strong class="title-card"> Consulta de RUC </strong>
+                      <strong class="title-card"> Consulta de RUC/DNI </strong>
                       <p class="mb-0 text-white text-card">
                         Puedes conocer el estado del RUC de tus clientes de manera rápida y sencilla.
                       </p>
@@ -201,10 +201,45 @@
                         Calcula sus impuestos de detracciones basados en la SUNAT
                       </p>
                     </div>
+                    <div>
+                      
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-12">
+              <div class="herramienta card mb-3" role="button" data-bs-toggle="modal" data-bs-target="#modalProducto">
+                <div class="card-body">
+                  <div class="row">
+                    <div
+                      class="col-md-auto col-sm-12 d-flex justify-content-center align-items-center"
+                    >
+                      <img
+                        src="/img/herramientas/producto-sunat.png"
+                        alt=""
+                        height="70"
+                      />
+                    </div>
+                    <div
+                      class="col-md col-sm-12  text-center text-sm-start"
+                    >
+                      <strong class="title-card">
+                        Códigos de productos SUNAT
+                      </strong>
+                      <p class="mb-0 text-white text-card">
+                        Busca y consulta los códigos de productos establecidos por SUNAT.
+                      </p>
+                    </div>
+                    <div>
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
@@ -507,8 +542,26 @@
         </div>
       </div>
 
-
-
+      <!--Modal Códigos de productos SUNAT-->
+      <div class="modal fade" id="modalProducto" data-bs-backdrop="static" tabindex="-1" aria-labelledby="tituloProducto" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="tituloProducto">Códigos de productos SUNAT</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+              <div class="input-group input-group-lg border border-2 border-primary rounded-pill overflow-hidden shadow-sm">
+                <span class="input-group-text bg-white border-0 text-primary ps-4"><i class="bi bi-search"></i></span>
+                <input id="txt_producto" type="search" class="form-control border-0 shadow-none fs-6"
+                  placeholder="Escribe un producto o código" aria-label="Producto o código" autocomplete="off">
+              </div>
+              <small id="estado_producto" class="text-muted d-block my-3 px-2">Ejemplo: caramelo, arroz, impresora láser</small>
+              <div id="lista_productos"></div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <!--FOOTER-->
       <footer class="footer-index">
