@@ -361,6 +361,82 @@ body {
   object-fit: contain;
 }
 
+.negocios-pasos {
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+  background: linear-gradient(180deg, #ffffff 0%, var(--blue-50) 100%);
+}
+
+.negocios-pasos .section-header {
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.pasos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.6rem);
+}
+
+.paso-card {
+  position: relative;
+  padding: 2rem 1.4rem 1.6rem;
+  overflow: hidden;
+  border: 1px solid rgba(26, 95, 168, 0.12);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(16, 42, 86, 0.07);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.paso-card:hover {
+  transform: translateY(-5px);
+  border-color: #bfd3ff;
+  box-shadow: 0 18px 40px rgba(16, 42, 86, 0.13);
+}
+
+.paso-numero {
+  position: absolute;
+  top: 1rem;
+  right: 1.2rem;
+  color: rgba(37, 99, 235, 0.14);
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.paso-icono {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1.1rem;
+  place-items: center;
+  border-radius: 16px;
+  color: var(--blue-700);
+  background: var(--blue-100);
+  font-size: 1.5rem;
+}
+
+.paso-titulo {
+  margin: 0 0 0.5rem;
+  color: var(--blue-950);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.paso-texto {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 991.98px) {
+  .pasos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 575.98px) {
+  .pasos-grid { grid-template-columns: 1fr; }
+}
+
 .negocios-funcionalidades {
   background: var(--blue-50);
 }
