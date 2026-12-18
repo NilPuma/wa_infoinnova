@@ -35,9 +35,9 @@ body {
   top: 0;
   z-index: 1020;
   padding: 0.55rem 0;
-  background: rgba(16, 42, 86, 0.97) !important;
+  background: rgba(255, 255, 255, 0.94);
   box-shadow: 0 4px 20px rgba(16, 42, 86, 0.2);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
 }
 
 .navbar-brand {
