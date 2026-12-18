@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cocheras Innova | Gestión Inteligente de Estacionamientos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="cochera.css">
+</head>
+<body>
+
+    <!--barra de navegacion-->
+    <nav class="navbar navbar-expand-lg" aria-label="Navegación principal">
+        <div class="container">
+
+            <!-- Logo -->
+            <a class="navbar-brand" href="#inicio" aria-label="Innova Sistemas, inicio">
+             <img src="img/cochera/logo.jpeg" alt="Innova Sistemas" class="navbar-logo" width="180" height="60">
+            </a>
+
+            <!-- Botón hamburguesa -->
+            <button
+                class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Mostrar menú" >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menú -->
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#definición">Definición</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#como-funciona">Cómo funciona</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#modulos">Módulos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#planes">Planes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#asesoria">Asesoría</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- inicio -->
+        <section id="inicio" class="inicio-seccion">
+      <div class="container">
+        <div class="inicio-item">
+          <div class="row align-items-center">
+            <div class="inicio-content reveal reveal-left">
+                <p class="inicio-titulo">
+               Gestiona tus cocheras en tiempo real con una sola <span>plataforma</span>
+                </p>
+              <a class="inicio-asesoria-btn" href="#asesoria">Consultar asesoría</a>
+            </div>
+            <div class="inicio-imagen reveal reveal-right">
+              <div class="imagen">
+                <img
+                  src="img/cochera/dashboard.png"
+                  alt="Panel de Innova Negocios con accesos directos, indicadores y reportes de ventas"
+                  fetchpriority="high"
+                  decoding="async">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+       <!-- DEFINICIÓN -->
+    <section id="definición" class="negocios-definicion">
+      <div class="container">
+        <div class="negocios-definicion-header reveal reveal-up">
+    
+          <h6 class="negocios-definicion-titulo">¿Qué es Innova Cocheras?</h6>
+        </div>
+
+        <div class="negocios-definicion-content">
+          <div class="negocios-definicion-text reveal reveal-left">
+            <p>
+              Innova Cocheras es una plataforma integral de gestión y administración de estacionamientos diseñada para
+              digitalizar, controlar y optimizar en tiempo real el flujo de vehículos y las operaciones diarias de una cochera.
+            </p>
+            <p>
+              Con Innova Cocheras puedes administrar tus cocheras, espacios y tarifas, organizar a tus operadores por turnos,
+              emitir boletas y facturas electrónicas, y consultar reportes claros de recaudación y ocupación. Todo desde una
+              sola plataforma web, accesible desde cualquier dispositivo y sin instalaciones complicadas.
+            </p>
+            <ul class="negocios-definicion-lista">
+              <li><i class="bi bi-check-circle-fill"></i> Control de ingresos, salidas y ocupación en tiempo real.</li>
+              <li><i class="bi bi-check-circle-fill"></i> Turnos y operadores con permisos y responsabilidades claras.</li>
+              <li><i class="bi bi-check-circle-fill"></i> Comprobantes electrónicos y reportes listos para auditar.</li>
+            </ul>
+          </div>
+
+          <!-- carrusel -->
+
+          <div class="negocios-definicion-carousel-wrap reveal reveal-right">
+            <div id="definicionCarrusel" class="carousel slide negocios-definicion-carousel" data-bs-ride="carousel" data-bs-interval="4000" tabindex="0" aria-label="Características de la plataforma" aria-roledescription="carrusel">
+              <div class="carousel-inner">
+                <div class="carousel-item active" aria-label="1 de 6">
+                  <img src="img/cochera/producto.png" alt="Vista principal de Cocheras Innova" loading="lazy" draggable="false">
+                </div>
+                <div class="carousel-item" aria-label="2 de 6">
+                  <img src="img/cochera/dashboard.png" alt="Dashboard con indicadores y reportes" loading="lazy" draggable="false">
+                </div>
+                <div class="carousel-item" aria-label="3 de 6">
+                  <img src="img/cochera/cochera.png" alt="Gestión de estacionamientos" loading="lazy" draggable="false">
+                </div>
+                <div class="carousel-item" aria-label="4 de 6">
+                  <img src="img/cochera/turnos.png" alt="Gestión de estacionamientos" loading="lazy" draggable="false">
+                </div>
+                <div class="carousel-item" aria-label="5 de 6">
+                  <img src="img/cochera/operadores.png" alt="Gestión de estacionamientos" loading="lazy" draggable="false">
+                </div>
+                <div class="carousel-item" aria-label="6 de 6">
+                  <img src="img/cochera/reportes.png" alt="Gestión de estacionamientos" loading="lazy" draggable="false">
+                </div>
+              </div>
+            </div>
+          </div>
+
+            <!--Por qué elegirnos?-->
+            <div class="why-choose-us">
+              <h3 class="why-choose-us-title">¿Por qué elegirnos?</h3>
+              <div class="col-sm-12 col-md-3 col-lg-2 border border-white border-3 rounded-3 pt-2 mx-2 my-4 px-md-3 my-md-4 aos-init" data-aos="zoom-in">
+                <span class="ico_que_es"><i class="bi bi-laptop"></i></span>
+                <h5>Multiplataforma</h5>
+              </div>
+              <div class="col-sm-12 col-md-3 col-lg-2 border border-white border-3 rounded-3 pt-2 mx-2 my-2 px-md-3 my-md-4 aos-init" data-aos="zoom-in">
+                <span class="ico_que_es"><i class="bi bi-gear-wide-connected"></i></span>
+                <h5>Soporte</h5>
+              </div>
+              <div class="col-sm-12 col-md-3 col-lg-2 border border-white border-3 rounded-3 pt-2 mx-2 my-2 px-md-3 my-md-4 aos-init" data-aos="zoom-in">
+                <span class="ico_que_es"><i class="bi bi-phone"></i></span>
+                <h5>Adaptabilidad</h5>
+              </div>
+              <div class="col-sm-12 col-md-3 col-lg-2 border border-white border-3 rounded-3 pt-2 mx-2 my-2 px-md-3 my-md-4 aos-init" data-aos="zoom-in">
+                <span class="ico_que_es"><i class="bi bi-shield-check"></i></span>
+                <h5>Seguridad</h5>
+              </div>
+              <div class="col-sm-12 col-md-3 col-lg-2 border border-white border-3 rounded-3 pt-2 mx-2 my-2 px-md-3 my-md-4 aos-init" data-aos="zoom-in">
+                <span class="ico_que_es"><i class="bi bi-code-square"></i></span>
+                <h5>100% Web</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--CÓMO FUNCIONA-->
+      <section id="como-funciona" class="negocios-pasos">
+        <div class="container">
+          <div class="section-header text-center reveal reveal-up">
+            <h6 class="negocios-definicion-titulo">¿Cómo funciona?</h6>
+        
+          </div>
+
+          <div class="pasos-grid">
+            <article class="paso-card reveal reveal-up">
+              <span class="paso-numero">01</span>
+              <span class="paso-icono"><i class="bi bi-gear-wide-connected"></i></span>
+              <h3 class="paso-titulo">Configura tu cochera</h3>
+              <p class="paso-texto">Crea tu cochera, define espacios, tipos de vehículo y tarifas en pocos minutos.</p>
+            </article>
+
+            <article class="paso-card reveal reveal-up">
+              <span class="paso-numero">02</span>
+              <span class="paso-icono"><i class="bi bi-car-front"></i></span>
+              <h3 class="paso-titulo">Abre turno y opera</h3>
+              <p class="paso-texto">Asigna operadores, abre turnos y registra ingresos y salidas de vehículos en línea.</p>
+            </article>
+
+            <article class="paso-card reveal reveal-up">
+              <span class="paso-numero">03</span>
+              <span class="paso-icono"><i class="bi bi-receipt"></i></span>
+              <h3 class="paso-titulo">Cobra y emite comprobantes</h3>
+              <p class="paso-texto">Cobra sesiones y abonos, y emite boletas o facturas electrónicas al instante.</p>
+            </article>
+
+            <article class="paso-card reveal reveal-up">
+              <span class="paso-numero">04</span>
+              <span class="paso-icono"><i class="bi bi-bar-chart-line"></i></span>
+              <h3 class="paso-titulo">Cierra turno y analiza</h3>
+              <p class="paso-texto">Cierra el turno y revisa la recaudación, la ocupación y los reportes en tiempo real.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!--Funcionalidades-->
+        <section id="funcionalidades" class="negocios-funcionalidades">
+
+      <div class="container">
+        <div class="section-header text-center mb-5 reveal reveal-up">
+    
+           <h6 class="negocios-definicion-titulo">Funcionalidades Principales</h6>
+
+        </div>
+
+        <div class="funcionalidad-item reveal reveal-left">
+          <div class="row g-4 align-items-center">
+            <div class="col-12 col-md-6 funcionalidad-content">
+          
+              <h3 class="funcionalidad-title">Gestión de Sucursales</h3>
+              <p class="text-muted">
+                Administra tus cocheras, espacios y tipos de vehículo desde un solo lugar. Define tarifas por hora, fracción o
+                suscripción, controla la ocupación en tiempo real y mantén cada cochera configurada para operar sin fricciones.
+              </p>
+            
+            </div>
+            <div class="col-12 col-md-6 funcionalidad-image-wrapper">
+              <div class="imagen">
+                <img src="img/cochera/cochera.png" alt="Gestión de cocheras">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="funcionalidad-item funcionalidad-item--reverse reveal reveal-right">
+          <div class="row g-4 align-items-center">
+            <div class="col-12 col-md-6 funcionalidad-image-wrapper">
+              <div class="imagen">
+                <img src="img/cochera/operadores.png" alt="Registro y Administración de Operadores">
+              </div>
+            </div>
+            <div class="col-12 col-md-6 funcionalidad-content">
+          
+              <h3 class="funcionalidad-title"> Administración de Operadores</h3>
+              <p class="text-muted">
+                 Registra a tus operadores, asígnalos a una cochera y define exactamente qué acciones puede realizar cada uno.
+                 Controla su estado operativo y mantén un responsable claro en cada movimiento del estacionamiento.
+              </p>
+           
+            </div>
+          </div>
+        </div>
+    
+        <div class="funcionalidad-item reveal reveal-left">
+          <div class="row g-4 align-items-center">
+            <div class="col-12 col-md-6 funcionalidad-content">
+              <h3 class="funcionalidad-title">Gestión de Turnos</h3>
+              <p class="text-muted">
+               Abre y cierra turnos con un clic, asigna operadores y controla la recaudación de cada jornada. Cada turno queda
+               registrado y auditable, vinculado a un operador y a una cochera determinada.
+              </p>
+            </div>
+            <div class="col-12 col-md-6 funcionalidad-image-wrapper">
+              <div class="imagen">
+                <img src="img/cochera/turnos.png" alt="Gestión de Turnos">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="funcionalidad-item funcionalidad-item--reverse reveal reveal-right">
+          <div class="row g-4 align-items-center">
+            <div class="col-12 col-md-6 funcionalidad-image-wrapper">
+              <div class="imagen">
+                <img src="img/cochera/reportes.png" alt="Reportes especializados">
+              </div>
+            </div>
+            <div class="col-12 col-md-6 funcionalidad-content">
+              <h3 class="funcionalidad-title">Reportes especializados</h3>
+              <p class="text-muted">
+               Transforma los registros operativos y financieros en información consolidada, comparable y auditable. Consulta
+               reportes por turno, uso del espacio e historial por vehículo, y descárgalos para la supervisión y toma de
+               decisiones de la administración.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+
+      <!--MÓDULOS DEL SISTEMA-->
+      <section id="modulos" class="negocios-modulos">
+        <div class="container">
+          <div class="section-header text-center reveal reveal-up">
+            <h6 class="negocios-definicion-titulo">Módulos del sistema</h6>
+          </div>
+
+          <div class="modulos-grid">
+            <article class="modulo-card reveal reveal-up">
+              <span class="modulo-icono"><i class="bi bi-speedometer2"></i></span>
+              <h3 class="modulo-titulo">Panel de control</h3>
+              <p class="modulo-texto">Consulta ingresos del día, ocupación y actividad reciente en una vista general del negocio, siempre actualizada.</p>
+            </article>
+
+            <article class="modulo-card reveal reveal-up">
+              <span class="modulo-icono"><i class="bi bi-buildings"></i></span>
+              <h3 class="modulo-titulo">Gestión de cocheras</h3>
+              <p class="modulo-texto">Crea y edita cocheras, activa o desactiva espacios y define los tipos de vehículo que atiende tu estacionamiento.</p>
+            </article>
+
+            <article class="modulo-card reveal reveal-up">
+              <span class="modulo-icono"><i class="bi bi-tags"></i></span>
+              <h3 class="modulo-titulo">Tarifas y abonos</h3>
+              <p class="modulo-texto">Configura sesiones y suscripciones (abonos), días por mes y políticas de expiración según tu operación.</p>
+            </article>
+
+            <article class="modulo-card reveal reveal-up">
+              <span class="modulo-icono"><i class="bi bi-person-badge"></i></span>
+              <h3 class="modulo-titulo">Operadores y permisos</h3>
+              <p class="modulo-texto">Registra operadores, asígnalos a una cochera y define permisos para cada acción que necesiten realizar.</p>
+            </article>
+
+            <article class="modulo-card reveal reveal-up">
+              <span class="modulo-icono"><i class="bi bi-clock-history"></i></span>
+              <h3 class="modulo-titulo">Turnos</h3>
+              <p class="modulo-texto">Abre y cierra turnos, asigna el operador de cada jornada y controla la recaudación turno por turno.</p>
+            </article>
+
+            <article class="modulo-card reveal reveal-up">
+              <span class="modulo-icono"><i class="bi bi-receipt"></i></span>
+              <h3 class="modulo-titulo">Comprobantes</h3>
+              <p class="modulo-texto">Emite boletas y facturas electrónicas con IGV, consulta y anula comprobantes, y descárgalos en PDF.</p>
+            </article>
+
+            <article class="modulo-card reveal reveal-up">
+              <span class="modulo-icono"><i class="bi bi-graph-up-arrow"></i></span>
+              <h3 class="modulo-titulo">Reportes y análisis</h3>
+              <p class="modulo-texto">Analiza el rendimiento por turno, el uso del espacio y el historial por vehículo con datos exportables.</p>
+            </article>
+
+            <article class="modulo-card reveal reveal-up">
+              <span class="modulo-icono"><i class="bi bi-person-vcard"></i></span>
+              <h3 class="modulo-titulo">Clientes e identificación</h3>
+              <p class="modulo-texto">Consulta DNI (RENIEC) y RUC (SUNAT), y administra clientes varios o clientes específicos de tu cochera.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!--BENEFICIOS / MÉTRICAS-->
+      <section id="beneficios" class="negocios-beneficios">
+        <div class="container">
+          <div class="beneficios-layout">
+            <div class="beneficios-copy reveal reveal-left">
+              <h6 class="negocios-definicion-titulo beneficios-titulo">Menos trabajo manual, más control</h6>
+              <p class="beneficios-intro">Digitaliza tu cochera y convierte tareas repetitivas en procesos automáticos y confiables. Con Innova Cocheras reduces el trabajo manual, evitas descuadres y tienes el control de toda tu operación al alcance de un clic.</p>
+              <ul class="beneficios-lista">
+                <li><i class="bi bi-check-circle-fill"></i> Reduce errores de cobro y descuadres de caja.</li>
+                <li><i class="bi bi-check-circle-fill"></i> Supervisa cada cochera y turno desde cualquier lugar.</li>
+                <li><i class="bi bi-check-circle-fill"></i> Toma decisiones con información real y al día.</li>
+                <li><i class="bi bi-check-circle-fill"></i> Emite comprobantes electrónicos y cumple con tus obligaciones tributarias.</li>
+                <li><i class="bi bi-check-circle-fill"></i> Controla abonos, vencimientos y clientes frecuentes sin hojas de cálculo.</li>
+                <li><i class="bi bi-check-circle-fill"></i> Escala tu operación sin sumar planillas innecesarias.</li>
+              </ul>
+              <a class="beneficios-btn" href="#planes">Ver planes</a>
+            </div>
+
+            <div class="beneficios-metricas reveal reveal-right">
+              <div class="metrica-card"><strong>+30%</strong><span>Eficiencia operativa</span></div>
+              <div class="metrica-card"><strong>-50%</strong><span>Tiempo de cobro</span></div>
+              <div class="metrica-card"><strong>24/7</strong><span>Control en línea</span></div>
+              <div class="metrica-card"><strong>100%</strong><span>Basado en web</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+            <!--PLANES-->
+      <section id="planes" class="negocios-planes">
+        <div class="container">
+          <div class="section-header text-center reveal reveal-up">
+            <h6 class="negocios-definicion-titulo">Planes</h6>
+         
+          </div>
+
+          <div class="planes-grid">
+            <article class="plan-card reveal reveal-up">
+              <h3 class="plan-nombre">Básico</h3>
+              <p class="plan-precio"><span class="moneda">S/</span> 99 <small>/ mensual</small></p>
+              <ul class="plan-lista">
+                <li><i class="bi bi-shop" aria-hidden="true"></i> 1 sucursal</li>
+                <li><i class="bi bi-person-fill" aria-hidden="true"></i> 5 usuarios</li>
+                <li><i class="bi bi-inboxes-fill" aria-hidden="true"></i> 2 cajas</li>
+                <li><i class="bi bi-people-fill" aria-hidden="true"></i> Operadores ilimitados</li>
+                <li><i class="bi bi-receipt" aria-hidden="true"></i> Comprobantes ilimitados</li>
+              </ul>
+              <a class="plan-btn" href="https://wa.me/message/WXNKYPVLQ7YZA1">Consultar</a>
+            </article>
+
+            <article class="plan-card reveal reveal-up">
+              <h3 class="plan-nombre">Profesional</h3>
+              <p class="plan-precio"><span class="moneda">S/</span> 495 <small>/ medio año</small></p>
+              <ul class="plan-lista">
+                <li><i class="bi bi-shop" aria-hidden="true"></i> 1 sucursal</li>
+                <li><i class="bi bi-person-fill" aria-hidden="true"></i> 5 usuarios</li>
+                <li><i class="bi bi-inboxes-fill" aria-hidden="true"></i> 2 cajas</li>
+                <li><i class="bi bi-people-fill" aria-hidden="true"></i> Operadores ilimitados</li>
+                <li><i class="bi bi-receipt" aria-hidden="true"></i> Comprobantes ilimitados</li>
+              </ul>
+              <a class="plan-btn" href="https://wa.me/message/WXNKYPVLQ7YZA1">Consultar</a>
+            </article>
+
+            <article class="plan-card reveal reveal-up">
+              <h3 class="plan-nombre">Premium</h3>
+              <p class="plan-precio"><span class="moneda">S/</span> 990 <small>/ anual</small></p>
+              <ul class="plan-lista">
+                <li><i class="bi bi-shop" aria-hidden="true"></i> 1 sucursal</li>
+                <li><i class="bi bi-person-fill" aria-hidden="true"></i> 5 usuarios</li>
+                <li><i class="bi bi-inboxes-fill" aria-hidden="true"></i> 2 cajas</li>
+                <li><i class="bi bi-people-fill" aria-hidden="true"></i> Operadores ilimitados</li>
+                <li><i class="bi bi-receipt" aria-hidden="true"></i> Comprobantes ilimitados</li>
+              </ul>
+              <a class="plan-btn" href="https://wa.me/message/WXNKYPVLQ7YZA1"co>Consultar</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!--TESTIMONIOS-->
+      <section id="testimonios" class="negocios-testimonios">
+        <div class="container">
+          <div class="section-header text-center reveal reveal-up">
+            <h6 class="negocios-definicion-titulo">Lo que dicen nuestros clientes</h6>
+          </div>
+
+          <div class="testimonios-grid">
+            <figure class="testimonio-card reveal reveal-up">
+              <i class="bi bi-quote testimonio-quote" aria-hidden="true"></i>
+              <blockquote>“Reemplazar el cuaderno por el sistema nos quitó los descuadres de caja. Ahora cierro el turno en minutos.”</blockquote>
+              <figcaption>
+                <span class="testimonio-avatar" aria-hidden="true">ME</span>
+                <span class="testimonio-autor"><strong>María Elizabeth</strong><span>Administrador · Cochera Centro</span></span>
+              </figcaption>
+            </figure>
+
+            <figure class="testimonio-card reveal reveal-up">
+              <i class="bi bi-quote testimonio-quote" aria-hidden="true"></i>
+              <blockquote>“Puedo ver la ocupación y la recaudación de mis dos locales desde el celular, sin estar presente.”</blockquote>
+              <figcaption>
+                <span class="testimonio-avatar" aria-hidden="true">DZ</span>
+                <span class="testimonio-autor"><strong>Daniel Zapata</strong><span>Dueño · Estacionamiento Norte</span></span>
+              </figcaption>
+            </figure>
+
+            <figure class="testimonio-card reveal reveal-up">
+              <i class="bi bi-quote testimonio-quote" aria-hidden="true"></i>
+              <blockquote>“El personal se adaptó rápido y los reportes nos ayudan a decidir mejor los turnos y las tarifas.”</blockquote>
+              <figcaption>
+                <span class="testimonio-avatar" aria-hidden="true">LG</span>
+                <span class="testimonio-autor"><strong>Leandro Gómez</strong><span>Supervisor · Cochera Mall</span></span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+       <!--Asesoria-->
+      <section id="asesoria" class="asesoria-seccion">
+    <div class="container">
+      <div class="asesoria-panel reveal reveal-up">
+        <div class="asesoria-copy">
+          <span class="asesoria-icono" aria-hidden="true"><i class="bi bi-headset"></i></span>
+          <div>
+         
+            <h2>¿Necesitas asesoría?</h2>
+            
+            <a class="asesoria-telefono" href="https://wa.me/message/WXNKYPVLQ7YZA1" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-whatsapp" aria-hidden="true"></i>  930 274 447
+            </a>
+          </div>
+        </div>
+        <div class="asesoria-horario">
+      
+          <p><span>Lunes a viernes</span><strong>8:00 a. m. - 5:30 p. m.</strong></p>
+          <p><span>Sábado</span><strong>8:00 a. m. - 1:00 p. m.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="cochera.js"></script>
+</body>
+</html>

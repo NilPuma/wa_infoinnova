@@ -64,7 +64,10 @@ router.get('/', (req, res) =>{
     res.render('index');
 });
 router.get('/negocios', (req, res) => {
-    res.render('negocios', { layout: false });
+    res.render('negocios');
+});
+router.get('/cocheras', (req, res) => {
+    res.render('cocheras');
 });
 router.get('/login', (req, res) => {
     res.render('login');
