@@ -299,15 +299,39 @@ body {
   padding-right: clamp(0.75rem, 3vw, 2rem);
 }
 
-
-
-
 .negocios-definicion-text p {
   max-width: 540px;
-  margin: 0;
+  margin: 0 0 1rem;
   color: var(--muted);
   font-size: clamp(1.02rem, 1.4vw, 1.12rem);
   line-height: 1.9;
+}
+
+.negocios-definicion-text p:last-of-type {
+  margin-bottom: 0;
+}
+
+.negocios-definicion-lista {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.negocios-definicion-lista li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  color: #384a5f;
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.55;
+}
+
+.negocios-definicion-lista i {
+  margin-top: 3px;
+  color: var(--blue-700);
+  font-size: 1.05rem;
 }
 
 
@@ -802,6 +826,13 @@ button:focus-visible {
   .negocios-definicion-text p {
     margin-right: auto;
     margin-left: auto;
+  }
+
+  .negocios-definicion-lista {
+    width: fit-content;
+    max-width: 100%;
+    margin: 1.4rem auto 0;
+    text-align: left;
   }
 
   .negocios-definicion-carousel {
