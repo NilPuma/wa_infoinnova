@@ -134,6 +134,28 @@ address {
   border-radius: 6px;
 }
 
+#menu nav li a.nav-destacado:not(.btn-header) {
+  font-weight: 700;
+  color: var(--color4);
+}
+
+#menu nav li a.nav-destacado:not(.btn-header):hover {
+  color: var(--color1);
+}
+
+#menu .btn-header {
+  font-weight: 700;
+  border-color: var(--color4);
+  color: var(--color4);
+}
+
+
+#menu .btn-header:hover {
+  background: var(--color1);
+  border-color: var(--color1);
+  color: var(--color3);
+}
+
 /* ============================================================
    4. SISTEMA DE BOTONES
    ============================================================ */
@@ -321,12 +343,44 @@ address {
   padding-right: 10px;
   margin-left: 0;
   margin-right: 0;
+  flex-wrap: nowrap;
 }
 
 #menu nav ul {
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
+}
+
+#menu {
+  min-width: 0;
+}
+
+#menu nav {
+  max-width: 100%;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+#menu nav::-webkit-scrollbar {
+  display: none;
+}
+
+#menu nav li {
+  flex: 0 0 auto;
+}
+
+#menu nav li a {
+  white-space: nowrap;
+}
+
+@media screen and (min-width: 992px) {
+  #menu {
+    display: flex;
+    justify-content: flex-end;
+  }
 }
 
 #menu nav li a:not(.btn-header) {
@@ -348,6 +402,27 @@ address {
 #ico_menu {
   font-size: 30px;
   display: none;
+}
+
+.header .btn-admin {
+  font-size: 28px;
+  line-height: 1;
+  color: #8BB1D6;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.header .btn-admin:hover {
+  color: #bad3ea;
+  transform: scale(1.08);
+}
+.columna-login {
+  padding-right: 0;
+}
+
+@media screen and (max-width: 991.98px) {
+  .header .btn-admin {
+    font-size: 36px;
+  }
 }
 
 /* ============================================================
@@ -481,61 +556,85 @@ address {
     overflow: hidden;
   }
 
+  /*Menú forma para celular*/
   body.menu-abierto #menu {
     display: block;
-    position: fixed;
-    top: var(--header-h);
-    left: 0;
-    width: 100%;
-    background: var(--color4);
-    border-bottom: 1px solid color-mix(in srgb, var(--color5) 15%, transparent 85%);
-    box-shadow: 0 12px 30px rgba(19, 31, 51, 0.15);
-    z-index: 100;
-    max-height: calc(100vh - var(--header-h));
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+    padding: 8px;
+    background: linear-gradient(160deg,
+      color-mix(in srgb, var(--color3) 96%, transparent 4%),
+      color-mix(in srgb, var(--color3) 80%, var(--color6) 20%));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    box-shadow: 0 20px 45px rgba(0, 10, 24, 0.45);
+    max-height: calc(100svh - var(--header-h) - 24px);
     overflow-y: auto;
-    animation: menuDesplegar 0.3s ease forwards;
+    overflow-x: hidden;
+    z-index: 100;
+    animation: menuDesplegar 0.25s var(--easing-suave) both;
+  }
+
+  body.menu-abierto #menu nav {
+    padding: 0;
+    overflow: visible;
   }
 
   body.menu-abierto #menu nav ul {
     flex-direction: column;
     align-items: stretch;
-    padding: 8px 0;
+    padding: 0;
+    gap: 2px;
   }
 
   body.menu-abierto #menu nav li {
     width: 100%;
-    border-bottom: 1px solid color-mix(in srgb, var(--color5) 15%, transparent 85%);
+    border-bottom: none;
   }
 
   body.menu-abierto #menu nav li:last-child {
-    border-bottom: none;
+    margin-top: 6px;
+    padding: 10px 8px 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   body.menu-abierto #menu nav li a:not(.btn-header) {
-    padding: 16px 24px;
+    display: flex;
+    align-items: center;
     width: 100%;
+    padding: 14px 16px;
     border-bottom: none;
+    border-radius: 10px;
+    letter-spacing: 0.06em;
   }
 
-  body.menu-abierto #menu nav li a:not(.btn-header):hover {
-    background: color-mix(in srgb, var(--color4) 97%, var(--color1) 3%);
+  body.menu-abierto #menu nav li a:not(.btn-header):hover,
+  body.menu-abierto #menu nav li a:not(.btn-header):active {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--color1);
+  }
+
+  body.menu-abierto #menu nav li a.nav-destacado:not(.btn-header):hover {
+    background: color-mix(in srgb, var(--color4) 14%, transparent 86%);
+    color: var(--color4);
   }
 
   body.menu-abierto #menu .btn-header {
-    display: block;
-    width: calc(100% - 48px);
-    margin: 12px 24px;
+    display: flex;
+    width: 100%;
+    margin: 0;
+    padding: 13px 16px;
     text-align: center;
   }
 
   body.menu-abierto #menuOverlay {
     display: block;
     position: fixed;
-    top: var(--header-h);
-    left: 0;
-    width: 100%;
-    height: calc(100vh - var(--header-h));
-    background: rgba(19, 31, 51, 0.35);
+    inset: var(--header-h) 0 0 0;
+    background: rgba(0, 10, 24, 0.45);
     z-index: 99;
     cursor: pointer;
   }
@@ -740,45 +839,61 @@ html:not(.aos-habilitado) [data-aos] {
   .hero-slider-slide {
     background-position: 58% center;
   }
+
+  .hero-slider-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 22, 43, 0.88) 0%,
+      rgba(0, 22, 43, 0.72) 50%,
+      rgba(0, 22, 43, 0.9) 100%
+    );
+  }
   .hero-contenedor {
-    padding-top: 80px;
-    padding-bottom: 48px;
+    padding: 32px 20px;
     text-align: center;
   }
+  .seccion-hero .antetitulo {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
   .hero-titulo {
-    font-size: 48px;
+    font-size: clamp(32px, 9.5vw, 48px);
+    text-shadow: 0 2px 12px rgba(0, 22, 43, 0.5);
   }
   .hero-descripcion {
     margin-left: auto;
     margin-right: auto;
     font-size: 15px;
+    line-height: 1.65;
+    text-shadow: 0 1px 8px rgba(0, 22, 43, 0.6);
   }
   .hero-botones {
-    justify-content: center;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px !important;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
   }
-  .servicio-bar-item {
-    justify-content: center;
-    border-right: none;
-    border-bottom: 1px solid rgba(255,255,255,.08);
-    padding-bottom: 10px;
+  .seccion-hero .btn-primario,
+  .seccion-hero .btn-secundario {
+    width: 100%;
+    white-space: normal;
+  }
+  .seccion-hero .btn-secundario {
+    color: var(--color1);
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .hero-servicios-bar {
+    display: none;
   }
 }
 @media screen and (max-width: 480px) {
-  .hero-contenedor {
-    padding-top: 72px;
-    padding-bottom: 40px;
-  }
-  .hero-titulo {
-    font-size: 38px;
-  }
   .seccion-hero .btn-primario, .seccion-hero .btn-secundario {
     padding: 13px 20px;
-    font-size: 15px;
-  }
-  .servicio-bar-item {
-    font-size: 15px;
-  }
-  .servicio-bar-icon {
     font-size: 15px;
   }
 }
@@ -1470,18 +1585,16 @@ html:not(.aos-habilitado) [data-aos] {
     opacity: .22;
   }
   .horario-banner-contenido h2 {
-    max-width: 70%;
     font-size: 26.4px;
   }
   .horario-banner-contenido > p {
-    max-width: 70%;
     font-size: 15px;
   }
   .horario-banner-datos {
-    max-width: 75%;
     flex-direction: column;
   }
   .horario-banner-datos > div {
+    flex: 0 0 auto;
     min-width: 0;
   }
 }
@@ -2142,6 +2255,34 @@ html:not(.aos-habilitado) [data-aos] {
 .hero-aviso-enlace:hover {
   color: var(--color1);
 }
+.aviso-texto-corto {
+  display: none;
+}
+@media screen and (max-width: 767.98px) {
+  .hero-aviso {
+    padding: 8px 0;
+  }
+  .hero-aviso-contenido {
+    flex-wrap: nowrap;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .hero-aviso-icono {
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+  .aviso-texto-largo {
+    display: none;
+  }
+  .aviso-texto-corto {
+    display: inline;
+    white-space: nowrap;
+  }
+  .hero-aviso-enlace {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
 
 
 /*Sección informativa sunat 2027*/
@@ -2396,6 +2537,80 @@ html:not(.aos-habilitado) [data-aos] {
 
   .sunat-preguntas {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Sección Sunat para celular ===== */
+@media screen and (max-width: 767.98px) {
+
+
+  .sunat-contenedor > .row {
+    --bs-gutter-x: 0;
+    --bs-gutter-y: 0;
+    margin: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch !important;
+    gap: 16px;
+  }
+
+  .sunat-contenedor > .row > .col-lg-8 {
+    display: contents;
+  }
+
+  .sunat-encabezado { order: 1; margin-bottom: 0; }
+  .sunat-contenedor .sunat-robot { order: 2; }
+  .sunat-globo { order: 3; margin-bottom: 0; }
+  .sunat-preguntas { order: 4; }
+  .sunat-botones { order: 5; margin-top: 0; }
+
+  .sunat-contenedor .sunat-robot {
+    width: 100%;
+    max-width: none;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+  }
+  .sunat-robot-img {
+    flex-shrink: 0;
+    width: 110px;
+    max-width: 110px;
+  }
+  .sunat-calendario {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    max-width: 170px;
+  }
+  .sunat-cuenta-numero {
+    font-size: 44px;
+  }
+
+  .sunat-globo {
+    min-height: 0;
+    padding: 16px 18px;
+  }
+  .sunat-globo::before {
+    display: block;
+    top: -8px;
+    left: 15%;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    border-left: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .sunat-globo-texto {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+
+  .sunat-botones {
+    flex-direction: column;
+  }
+  .sunat-botones .btn-primario,
+  .sunat-botones .sunat-btn-asesor {
+    width: 100%;
   }
 }
 
